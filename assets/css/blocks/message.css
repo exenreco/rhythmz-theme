@@ -1,0 +1,109 @@
+@charset "UTF-8";
+:root {
+  --border-color: #333;
+  --success-color: rgb(44, 133, 41);
+  --error-color: rgb(158, 75, 75);
+  --accent-color: cornflowerblue;
+  --progress-bg: #3333;
+  --progress-text: #000;
+}
+.message-form {
+  gap: 1rem;
+  margin: auto;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  width: calc(100% - 10px);
+}
+.message-form .block-row {
+  gap: 1rem;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: left;
+  align-content: center;
+  width:calc(100% - 10px);
+}
+.message-form .block-row.has-submit {
+  justify-content: right;
+}
+.message-form .block-column {
+  gap: 5px;
+  width: 100%;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  width:calc(100% - 10px);
+}
+.message-form .block-row .block-column {
+  width: 50%;
+}
+.message-form label {
+  gap: 5px;
+  width: 100%;
+  padding: 0px;
+  display: flex;
+  font-weight: bold;
+  align-items: center;
+  flex-direction: row;
+  justify-items: center;
+  justify-content: left;
+}
+.message-form label .required,
+.message-form label .label_text {
+  margin: 0;
+  padding: 0;
+  line-height: 1.25rem;
+}
+.message-form label .required {
+  text-align: center;
+  font-size: 1.225rem;
+  color: var(--error-color, rgb(158, 75, 75));
+}
+.message-form .error {
+  color: var(--error-color, rgb(158, 75, 75));
+}
+.message-form .success {
+  color: var(--success-color, rgb(44, 133, 41));
+}
+.message-form input,
+.message-form textarea,
+.message-form button {
+  border-width: 0.5px;
+  border-style: solid;
+  border-color: var(--border-color, #333);
+}
+.message-form input,
+.message-form textarea {
+  padding: 5px;
+  display: block;
+  border-radius: 5px;
+  width:calc(100% - 10px);
+  transition: 1s;
+}
+
+.message-form input[type="submit"],
+.message-form button {
+  cursor: pointer;
+  font-weight: bold;
+  padding: .2em 1em;
+  border-radius: .2em;
+  color: #fff;
+  background-color: var(--accent-color, cornflowerblue);
+  transition: 1s;
+}
+
+.message-form input[type="submit"]:hover,
+.message-form button:hover {
+  background-color: var(--accent-color, cornflowerblue);
+}
+
+.message-form.is-uploading button {
+  opacity: 0.5;
+  pointer-events: none;
+}

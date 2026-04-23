@@ -1,0 +1,6 @@
+/* Hide header template part in block editor only */
+.block-editor-page .wp-block-template-part[ data-title="Classic Header" ],
+.block-editor-page .wp-block-template-part[ data-title="Default Header" ],
+.block-editor-page .wp-block-template-part[ data-title="Header" ] {
+  display: none !important;
+}

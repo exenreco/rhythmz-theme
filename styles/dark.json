@@ -1,0 +1,134 @@
+{
+  "title": "Dark",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "ui-bg",
+          "name": "Background",
+          "color": "var(--rhythmz-dark-ui-background, #0f0f0f)"
+        },
+        {
+          "slug": "ui-overlay",
+          "name": "Overlay",
+          "color": "var(--rhythmz-dark-ui-overlay, #222222)"
+        },
+
+        {
+          "slug": "ui-text-primary",
+          "name": "Primary Text",
+          "color": "var(--rhythmz-dark-ui-text-primary, #d4d4d4)"
+        },
+        {
+          "slug": "ui-text-secondary",
+          "name": "Secondary Text",
+          "color": "var(--rhythmz-dark-ui-text-secondary, #acabab)"
+        },
+        {
+          "slug": "ui-text-background",
+          "name": "Text",
+          "color": "var(--rhythmz-dark-ui-text-background, transparent)"
+        },
+
+        {
+          "slug": "ui-link",
+          "name": "Link",
+          "color": "var(--rhythmz-dark-ui-text-primary, #d4d4d4)"
+        },
+        {
+          "slug": "ui-link-hover",
+          "name": "Link Hover",
+          "color": "var(--rhythmz-dark-ui-link-hover, #fada26)"
+        },
+
+        {
+          "slug": "ui-accent-primary",
+          "name": "Primary Accent",
+          "color": "var(--rhythmz-dark-ui-accent-primary, #850000)"
+        },
+        {
+          "slug": "ui-accent-secondary",
+          "name": "Secondary Accent",
+          "color": "var(--rhythmz-dark-ui-accent-secondary, #440101)"
+        }
+      ],
+      "gradients": [
+        {
+          "name": "Shining Gold",
+          "slug": "shining-gold",
+          "gradient": "linear-gradient(153deg,rgba(252, 220, 126, 1) 9%, rgba(106, 92, 38, 1) 90%)"
+        },
+        {
+          "name": "Shining Sliver",
+          "slug": "shining-silver",
+          "gradient": "linear-gradient(153deg,rgba(255, 250, 250, 1) 9%, rgba(119, 120, 120, 1) 90%)"
+        },
+        {
+          "name": "Overlay Top",
+          "slug": "overlay-top",
+          "gradient": "linear-gradient(180deg,rgba(15, 15, 15, 1) 39%, rgba(255, 255, 255, 0) 100%)"
+        },
+        {
+          "name": "Overlay Bottom",
+          "slug": "overlay-bottom",
+          "gradient": "linear-gradient(360deg,rgba(15, 15, 15, 1) 39%, rgba(255, 255, 255, 0) 100%)"
+        }
+      ]
+    },
+    "custom": {"variant": "Dark"}
+  },
+  "styles": {
+    "color": {
+      "text": "var(--wp--preset--color--ui-text-primary)",
+      "background": "var(--wp--preset--color--ui-bg)"
+    },
+    "elements": {
+      "h1": {
+        "color": { "text": "var(--wp--preset--color--ui-text-primary)" }
+      },
+      "h2": {
+        "color": { "text": "var(--wp--preset--color--ui-text-primary)" }
+      },
+      "h3": {
+        "color": { "text": "var(--wp--preset--color--ui-text-primary)" }
+      },
+      "h4": {
+        "color": { "text": "var(--wp--preset--color--ui-text-primary)" }
+      },
+      "h5": {
+        "color": { "text": "var(--wp--preset--color--ui-text-primary)" }
+      },
+      "h6": {
+        "color": { "text": "var(--wp--preset--color--ui-text-primary)" }
+      },
+      "heading": {
+        "color": { "text": "var(--wp--preset--color--ui-text-primary)" }
+      },
+      "link": {
+        "color": { "text": "var(--wp--preset--color--ui-link)" },
+        ":link": { "color": { "text": "var(--wp--preset--color--ui-link)" } },
+        ":hover": {
+          "color": { "text": "var(--wp--preset--color--ui-link-hover)" }
+        },
+        ":focus": { "color": { "text": "var(--wp--preset--color--ui-link)" } },
+        ":active": { "color": { "text": "var(--wp--preset--color--ui-link)" } },
+        ":visited": {
+          "color": { "text": "var(--wp--preset--color--ui-link)" }
+        },
+        ":any-link": {
+          "color": { "text": "var(--wp--preset--color--ui-link)" }
+        },
+        ":focus-visible": {
+          "color": { "text": "var(--wp--preset--color--ui-link)" }
+        }
+      },
+      "button": {}
+    },
+    "blocks": {
+      "core/video": {
+        "css": ".wp-block-video { border-radius: 12px !important; }"
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+@font-face {
+  src: url('../../webfonts/zapfino/zapfino.ttf') format('truetype');
+  font-family: 'Zapfino';
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+}
+
+/* Global Style rules
+*******************************************************************/
+.zapfino {
+  font-family: 'Zapfino', sans-serif !important;
+}
+.hidden {
+  visibility: hidden !important;
+}
+
+
+/* THEME HEADER STYLES
+*==================================================================*/
+/* Sticky Header Styles */
+header.wp-block-template-part {
+  transition: 1s;
+}
+header.wp-block-template-part.sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  backdrop-filter: blur(12px);
+  -o-backdrop-filter: blur(12px);
+  -moz-backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(0,0,0,.8);
+}
+/* Header progresss */
+header.wp-block-template-part #header-progress-container {
+  width: 100%;
+  height: 4px; /* Thickness of the bar */
+  background: #f1f1f1; /* Color of the empty track */
+  display: block !important;
+}
+header.wp-block-template-part #header-progress-container:before {
+  content: "";
+  height: 4px;
+  display: block !important;
+  background: red; /* Color of the progress */
+  transition: width 0.1s ease-out; /* Makes the movement smooth */
+  width: var(--header-progress-width, 0%);
+}
+/* Hide Site Title and Tagline */
+.header-title,
+.header-tagline {
+  visibility: hidden !important;
+}
+
+/* THEME FOOTER STYLES
+*==================================================================*/
+/* Footer Subscription Form */
+form.subscription {
+  gap: 10px;
+  width: 90%;
+  padding: 0px;
+  height: auto;
+  margin: auto;
+  display: flex;
+  flex: 0 0 auto;
+  margin-top: 10px;
+  align-items: start;
+  justify-items: left;
+  justify-content: left;
+  flex-direction: column;
+}
+form.subscription .form-label {
+  visibility: hidden;
+}
+form.subscription .form-input {
+  width: 90%;
+  margin: auto;
+  max-width: 90%;
+  min-width: 20%;
+  display: block;
+  text-indent: 10px;
+  padding: .1em 1rem;
+  border-width: 0.5px;
+  border-style: solid;
+  border-color: red;
+}
+form.subscription .form-submit {
+  width: 90%;
+  margin: auto;
+  max-width: 90%;
+  min-width: 20%;
+  display: block;
+  cursor: pointer;
+  font-weight: bold;
+  padding: .2em 2rem;
+  text-align: center;
+  border-width: 0.5px;
+  border-style: solid;
+  border-color: red;
+  background-color: red;
+}
+form.subscription .form-submit:hover {
+  color: red;
+  background-color: #fff;
+}
+
+@media screen and (max-width: 780px) {
+  #header-book-now,
+  #header-get-tickets {
+    display: none;
+    visibility: hidden;
+  }
+}

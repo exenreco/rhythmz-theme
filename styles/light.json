@@ -1,0 +1,113 @@
+{
+  "title": "Light",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "ui-bg",
+          "name": "Background",
+          "color": "var(--rhythmz-light-ui-background, #ffffff)"
+        },
+        {
+          "slug": "ui-overlay",
+          "name": "Overlay",
+          "color": "var(--rhythmz-light-ui-overlay, #c0c0c0)"
+        },
+
+        {
+          "slug": "ui-text-primary",
+          "name": "Text",
+          "color": "var(--rhythmz-light-ui-text-primary, #111111)"
+        },
+        {
+          "slug": "ui-text-secondary",
+          "name": "Text",
+          "color": "var(--rhythmz-light-ui-text-secondary, #272727)"
+        },
+        {
+          "slug": "ui-text-background",
+          "name": "Text",
+          "color": "var(--rhythmz-light-ui-text-background, transparent)"
+        },
+
+        {
+          "slug": "ui-link",
+          "name": "Link",
+          "color": "var(--rhythmz-light-ui-text-primary, #111111)"
+        },
+        {
+          "slug": "ui-link-hover",
+          "name": "Link Hover",
+          "color": "var(--rhythmz-light-ui-link-hover, #fada26)"
+        },
+
+        {
+          "slug": "ui-accent-primary",
+          "name": "Primary Accent",
+          "color": "var(--rhythmz-light-ui-accent-primary, #850000)"
+        },
+        {
+          "slug": "ui-accent-secondary",
+          "name": "Secondary Accent",
+          "color": "var(--rhythmz-light-ui-accent-secondary, #440101)"
+        }
+      ],
+      "gradients": [
+        {
+          "name": "Shining Gold",
+          "slug": "shining-gold",
+          "gradient": "linear-gradient(153deg,rgba(252, 220, 126, 1) 9%, rgba(106, 92, 38, 1) 90%)"
+        },
+        {
+          "name": "Shining Sliver",
+          "slug": "shining-silver",
+          "gradient": "linear-gradient(153deg,rgba(255, 250, 250, 1) 9%, rgba(119, 120, 120, 1) 90%)"
+        },
+        {
+          "name": "Overlay Top",
+          "slug": "overlay-top",
+          "gradient": "linear-gradient(180deg,rgba(255, 255, 255, 1) 39%, rgba(255, 255, 255, 0) 100%)"
+        },
+        {
+          "name": "Overlay Bottom",
+          "slug": "overlay-bottom",
+          "gradient": "linear-gradient(360deg,rgba(255, 255, 255, 1) 39%, rgba(255, 255, 255, 0) 100%)"
+        }
+      ]
+    },
+    "custom": { "variant": "Light" }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--ui-bg)",
+      "text": "var(--wp--preset--color--ui-text)"
+    },
+    "elements": {
+      "h1": {
+        "color": { "text": "var(--wp--preset--color--ui-heading)" }
+      },
+      "h2": {
+        "color": { "text": "var(--wp--preset--color--ui-heading)" }
+      },
+      "h3": {
+        "color": { "text": "var(--wp--preset--color--ui-heading)" }
+      },
+      "h4": {
+        "color": { "text": "var(--wp--preset--color--ui-heading)" }
+      },
+      "h5": {
+        "color": { "text": "var(--wp--preset--color--ui-heading)" }
+      },
+      "h6": {
+        "color": { "text": "var(--wp--preset--color--ui-heading)" }
+      },
+      "heading": {
+        "color": { "text": "var(--wp--preset--color--ui-heading)" }
+      },
+      "link": {
+        "color": { "text": "var(--wp--preset--color--ui-link)" }
+      }
+    }
+  }
+}

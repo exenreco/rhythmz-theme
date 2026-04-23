@@ -1,0 +1,23 @@
+## Query post with empty meta value
+
+SELECT pm.post_id, pm.meta_key, pm.meta_value
+FROM wp_postmeta pm
+WHERE pm.meta_key IN (
+    '_tribe_rsvp_for_event',
+    '_tribe_tpp_for_event',
+    '_tec_tickets_commerce_event',
+    '_tribe_eddticket_for_event',
+    '_tribe_wooticket_for_event'
+)
+AND (pm.meta_value = '' OR pm.meta_value IS NULL);
+
+## Delete post with empty meta value
+DELETE FROM wp_postmeta
+WHERE meta_key IN (
+    '_tribe_rsvp_for_event',
+    '_tribe_tpp_for_event',
+    '_tec_tickets_commerce_event',
+    '_tribe_eddticket_for_event',
+    '_tribe_wooticket_for_event'
+)
+AND (meta_value = '' OR meta_value IS NULL);

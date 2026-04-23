@@ -1,0 +1,26 @@
+:root {
+  --hover-color: red;
+  --calendar-color: #fff;
+  --calendar-active: #333;
+  --calendar-in-active: #333;
+}
+
+.tribe-block.tec-block__archive-events {
+  /* Calendar View [Header] */
+  --tec-color-icon-active: red;
+  --tec-color-text-primary: green;
+  --tec-color-accent-primary: yellow;
+  --tec-color-link-accent: gold;
+  --tec-color-background: #333;
+  --tec-color-text-secondary: #fff;
+  
+
+  /* Calendar View [Month Grid] */
+  --tec-color-day-marker-month: purple;
+  --tec-color-text-day-of-week-month: #fff;
+  --tec-color-border-secondary-month-grid: orange;
+  
+  /* Calendar View [Mobile Footer] */
+  --tec-color-accent-secondary-hover: red;
+  --tec-color-button-primary: #fff;
+}
