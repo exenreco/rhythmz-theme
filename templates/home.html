@@ -1,20 +1,82 @@
 <!-- wp:group {"className":"theme-template fluid","style":{"spacing":{"padding":{"top":"0","bottom":"0","left":"0","right":"0"},"margin":{"top":"0","bottom":"0"},"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div id="theme-template" class="wp-block-group theme-template fluid" style="margin-top:0;margin-bottom:0;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:template-part {"slug":"fluid-header","theme":"rhythmz"} /-->
 
-<!-- wp:group {"layout":{"type":"constrained"}} -->
-<div class="wp-block-group"><!-- wp:query {"queryId":11,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"metadata":{"categories":["posts"],"patternName":"core/query-small-posts","name":"Small image and title"}} -->
-<div class="wp-block-query"><!-- wp:post-template -->
-<!-- wp:columns {"verticalAlignment":"center"} -->
-<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"25%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:25%"><!-- wp:post-featured-image {"isLink":true} /--></div>
+<!-- wp:group {"lock":{"move":true,"remove":true},"style":{"spacing":{"padding":{"right":"var:preset|spacing|small","left":"var:preset|spacing|small"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-right:var(--wp--preset--spacing--small);padding-left:var(--wp--preset--spacing--small)"><!-- wp:group {"templateLock":"all","lock":{"move":true,"remove":true},"metadata":{"categories":["theme"],"patternName":"theme/hero-diamond","name":"Hero Diamond"},"align":"full","className":"theme-title pattern","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"right":"0","left":"0","top":"0","bottom":"0"},"blockGap":"0"},"dimensions":{"minHeight":"4em"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull theme-title pattern" id="theme-title" style="min-height:4em;margin-top:0;margin-bottom:0;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"><!-- wp:cover {"url":"http://localhost/rhythmzlounge.com/wp-content/uploads/2026/05/maze-black-pattern.png","isRepeated":true,"isUserOverlayColor":true,"focalPoint":{"x":0.5,"y":0.45},"minHeight":10,"minHeightUnit":"em","gradient":"overlay-bottom","templateLock":false,"lock":{"move":false,"remove":false},"align":"full","style":{"color":{"duotone":"var:preset|duotone|gold-to-gold"},"spacing":{"blockGap":"0"},"elements":{"link":{"color":{"text":"var:preset|color|ui-text-primary"}},"heading":{"color":{"text":"var:preset|color|ui-text-primary"}}}},"textColor":"ui-text-primary","layout":{"type":"constrained"}} -->
+<div class="wp-block-cover alignfull is-repeated has-ui-text-primary-color has-text-color has-link-color" style="min-height:10em"><div class="wp-block-cover__image-background is-repeated" style="background-position:50% 45%;background-image:url(http://localhost/rhythmzlounge.com/wp-content/uploads/2026/05/maze-black-pattern.png)"></div><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient has-overlay-bottom-gradient-background"></span><div class="wp-block-cover__inner-container"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group alignwide"><!-- wp:heading -->
+<h2 class="wp-block-heading">Latest Posts</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group alignwide"><!-- wp:separator {"align":"wide","className":"is-style-wide","style":{"layout":{"selfStretch":"fill","flexSize":null}},"backgroundColor":"ui-text-secondary"} -->
+<hr class="wp-block-separator alignwide has-text-color has-ui-text-secondary-color has-alpha-channel-opacity has-ui-text-secondary-background-color has-background is-style-wide"/>
+<!-- /wp:separator --></div>
+<!-- /wp:group --></div></div>
+<!-- /wp:cover --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":11,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"lock":{"move":true,"remove":true},"metadata":{"categories":["posts"],"patternName":"core/query-small-posts","name":"Small image and title"},"align":"wide"} -->
+<div class="wp-block-query alignwide"><!-- wp:post-template {"lock":{"move":true,"remove":true}} -->
+<!-- wp:columns {"verticalAlignment":null,"templateLock":false,"lock":{"move":false,"remove":false}} -->
+<div class="wp-block-columns"><!-- wp:column {"verticalAlignment":"top","width":"25%","style":{"spacing":{"padding":{"right":"var:preset|spacing|small","left":"var:preset|spacing|small"}}}} -->
+<div class="wp-block-column is-vertically-aligned-top" style="padding-right:var(--wp--preset--spacing--small);padding-left:var(--wp--preset--spacing--small);flex-basis:25%"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","style":{"border":{"width":"1px","color":"rgba(55, 55, 55, 1)","radius":{"topLeft":"12px","topRight":"12px","bottomLeft":"12px","bottomRight":"12px"}},"spacing":{"margin":{"right":"0","left":"0"}}}} /-->
+
+<!-- wp:spacer {"height":"20px"} -->
+<div style="height:20px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"verticalAlignment":"center","width":"75%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:75%"><!-- wp:post-title {"isLink":true} /--></div>
+<!-- wp:column {"verticalAlignment":"top","width":"75%","style":{"spacing":{"padding":{"right":"var:preset|spacing|small","left":"var:preset|spacing|small"}}}} -->
+<div class="wp-block-column is-vertically-aligned-top" style="padding-right:var(--wp--preset--spacing--small);padding-left:var(--wp--preset--spacing--small);flex-basis:75%"><!-- wp:group {"layout":{"type":"constrained"}} -->
+<div class="wp-block-group"><!-- wp:post-title {"isLink":true,"lock":{"move":false,"remove":false}} /-->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"5px"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|ui-link"}}}},"textColor":"ui-link","fontSize":"small"} -->
+<p class="has-ui-link-color has-text-color has-link-color has-small-font-size">Posted on </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:post-date {"datetime":"2026-05-03T09:13:04.009Z","format":"M j, Y g:i A","fontSize":"small"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:separator {"className":"is-style-wide"} -->
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-wide"/>
+<!-- /wp:separator -->
+
+<!-- wp:post-excerpt {"moreText":"READ MORE"} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
+
+<!-- wp:spacer {"height":"40px"} -->
+<div style="height:40px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:separator {"className":"is-style-wide"} -->
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-wide"/>
+<!-- /wp:separator -->
+
+<!-- wp:spacer {"height":"40px"} -->
+<div style="height:40px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
 <!-- /wp:post-template --></div>
-<!-- /wp:query --></div>
+<!-- /wp:query -->
+
+<!-- wp:group {"lock":{"move":true,"remove":true},"align":"wide","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide"><!-- wp:query-pagination {"paginationArrow":"chevron","align":"wide","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination --></div>
+<!-- /wp:group -->
+
+<!-- wp:spacer {"height":"40px","lock":{"move":true,"remove":true}} -->
+<div style="height:40px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer --></div>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"fluid-footer","theme":"rhythmz"} /--></div>

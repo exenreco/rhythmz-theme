@@ -19,7 +19,7 @@ class FormsPostType {
 
   /**
    * Constructor
-   * 
+   *
    * @param string $post_type The post type slug
    * @param array $configs The configuration array {
    *  'labels' => array, ## post type labels
@@ -81,6 +81,11 @@ class FormsPostType {
     ## registers the new post type
     add_action('init', [$this, 'register_post_type_blocks']);
 
+    ## editor styles
+    if( function_exists('is_admin') && is_admin() ) {
+      add_action('enqueue_block_editor_assets', [$this, 'register_editor_assets']);
+    }
+
     ## mark as read when opened
     add_action('admin_init', [$this, 'on_new_post_open']);
     ## mark as read when opened
@@ -88,7 +93,6 @@ class FormsPostType {
     ## add meta box
     add_action('add_meta_boxes', [$this, 'add_post_type_meta_box']);
 
-    
     if($this->submission_type === 'ajax') {
       ## AJAX hooks for form submission
       ## DYNAMIC HOOK NAME: unique to this post type
@@ -101,12 +105,12 @@ class FormsPostType {
       add_action('template_redirect', [$this, 'on_page_submission']);
     }
 
-    ## Modify the default query to include 'publish' and 'pending' together, 
+    ## Modify the default query to include 'publish' and 'pending' together,
     ## but allow 'trash' to be viewed separately.
     add_filter('request', [$this, 'modify_admin_query']);
   }
 
-  # Modify the default query to include 'publish' and 'pending' together, 
+  # Modify the default query to include 'publish' and 'pending' together,
   # but allow 'trash' to be viewed separately.
   public function modify_admin_query($vars) {
     global $pagenow;
@@ -120,16 +124,16 @@ class FormsPostType {
 
   /**
    * Meta Box Callback
-   * 
+   *
    * @return void
    */
   public function meta_box_callback($post) {
-   // Efficiency: get_post_custom is faster if you are pulling MANY fields at once, 
+   // Efficiency: get_post_custom is faster if you are pulling MANY fields at once,
     // but get_post_meta is fine as WP caches it.
     foreach ($this->post_type_fields as $field) {
       $value = get_post_meta($post->ID, "_$field", true);
       if (!$value) continue; // Don't render empty fields
-      
+
       \printf(
         '<p><strong>%s:</strong> %s</p>',
         esc_html(ucwords(str_replace('_', ' ', $field))),
@@ -140,9 +144,9 @@ class FormsPostType {
 
   /**
    * Post Type Meta Box Callback
-   * 
+   *
    * @since version 1.0.0
-   * 
+   *
    * @return void
    */
   public function add_post_type_meta_box() {
@@ -160,11 +164,11 @@ class FormsPostType {
 
   /**
    * On new post inserted
-   * 
+   *
    * Adds a notification badge to the "Applications" menu item
-   * 
+   *
    * @since version 1.0.0
-   * 
+   *
    * @return void
    */
   public function on_new_post_inserted() {
@@ -184,11 +188,11 @@ class FormsPostType {
 
   /**
    * On new post open
-   * 
+   *
    * Mark application as read (Published) when viewed by an admin
-   * 
+   *
    * @since version 1.0.0
-   * 
+   *
    * @return void
    */
   public function on_new_post_open() {
@@ -211,7 +215,7 @@ class FormsPostType {
         'ID'          => $post_id,
         'post_status' => 'publish',
       ]);
-      
+
       # Optional: Force a count refresh for this request
       wp_cache_delete( "posts-{$post->post_type}", 'counts' );
     }
@@ -219,6 +223,10 @@ class FormsPostType {
 
   public function register_block_scripts() {
     ## registers the block scripts here
+  }
+
+  public function register_editor_assets() {
+    ## registers editor assets here
   }
 
   public function register_post_type_blocks() {
@@ -230,10 +238,12 @@ class FormsPostType {
     ## Block registration logic
     $domain = $this->configs['domain'] ?? 'custom'; // Avoid globals
 
-    register_block_type("$domain/" . str_replace('_', '-', $this->post_type), [
-      'render_callback' => [$this, 'block_render'],
-      ...($this->configs['block'] ?? [])
-    ]);
+    $block_args = array_merge(
+      ['render_callback' => [$this, 'block_render']],
+      $this->configs['block'] ?? []
+    );
+
+    register_block_type("$domain/" . str_replace('_', '-', $this->post_type), $block_args);
   }
   public function block_render($attributes) {
     ## renders post type block here

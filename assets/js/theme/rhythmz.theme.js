@@ -27,6 +27,21 @@ function headerProgressBar() {
 
   progressBar.style.setProperty("--header-progress-width", scrolled + "%");
 }
+// Update header min-height when menu is opened/closed
+function updateHeader() {
+  const
+    header = document.querySelector('header.wp-block-template-part.sticky'),
+    menu = document.querySelector('.wp-block-navigation__responsive-container'),
+    updator = () => {
+      (menu.classList.contains('is-menu-open'))
+        ? header.style.minHeight = '100vh'
+        : header.style.minHeight = '';
+    };
+
+  if (menu && menu instanceof HTMLElement) {
+    menu.addEventListener('classchange', updator);
+  }
+}
 
 // --- INITIALIZATION ---
 
@@ -39,4 +54,5 @@ window.addEventListener("scroll", () => {
 document.addEventListener("DOMContentLoaded", () => {
   headerSticky();
   headerProgressBar();
+  updateHeader();
 });

@@ -163,6 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     };
 
+    xhr.withCredentials = true;
     xhr.open("POST", jobAppConfig.ajax_url, true);
     xhr.send(formData);
   });

@@ -21,3 +21,5 @@ WHERE meta_key IN (
     '_tribe_wooticket_for_event'
 )
 AND (meta_value = '' OR meta_value IS NULL);
+
+

@@ -14,7 +14,7 @@ if( ! function_exists('add_action') ) return;
 function frontend_preloader() {
     global $THEME;
     if( ! isset($THEME->uri) || empty($THEME->uri) ) return;
-  ?> 
+  ?>
     <style type="text/css" rel="stylesheet">
       @font-face {
         src: url('<?php echo "$THEME->uri/assets/webfonts/zapfino/zapfino.ttf"; ?>') format('truetype');
@@ -27,6 +27,11 @@ function frontend_preloader() {
         max-width: calc(100% - 10px);
         min-width: calc(20% - 10px);
         font-family: 'Zapfino', sans-serif !important;
+      }
+      @media screen and (max-width: 780px) {
+        .screen-title {
+          font-size: 2rem !important;
+        }
       }
     </style>
     <div class="theme-preloader"></div>
@@ -109,7 +114,7 @@ function frontend_preloader() {
             "div",
             "absolute bottom-16 text-xs uppercase tracking-widest text-white/20",
           );
-          bottom.textContent = "London • Berlin • Tokyo";
+          bottom.textContent = "Party • Live • Dance";
 
           wrapper.append(grid, content, bottom);
 

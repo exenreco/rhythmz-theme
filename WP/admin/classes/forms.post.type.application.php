@@ -7,7 +7,7 @@ $masterClassPath = get_template_directory() . '/WP/admin/classes/forms.post.type
 if(file_exists($masterClassPath)):
   # when file found
   require_once $masterClassPath;
-else: 
+else:
   # file not found
   return;
 endif;
@@ -40,22 +40,23 @@ class ApplicationPostType extends FormsPostType {
         'menu_position'   => 2,
       ],
       'fields' => [
-        'email', 
-        'phone', 
-        'message', 
-        'first_name', 
-        'last_name', 
+        'email',
+        'phone',
+        'message',
+        'first_name',
+        'last_name',
         'resume_url'
       ],
       'block' => [
         'script'          => [],
         'style'           => ['job-app-block-css'],
+        'editor_style'    => ['job-app-block-css'],
         'editor_script'   => ['job-app-block-js'],
         'render_callback' => [$this, 'block_render'],
         'attributes'      => [
           'fields' => ['type' => 'object', 'default' => [
             'gap'             => "10px",
-            'labels'          => true, 
+            'labels'          => true,
             'colors' => [
               'color'           => "#000000",
               'backgroundColor' => "#ffffff",
@@ -64,23 +65,23 @@ class ApplicationPostType extends FormsPostType {
             ],
             'border' => [
               'top' => [
-                'size' => '0.5px', 
-                'style' => 'solid', 
-                'color' => '#000000', 
+                'size' => '0.5px',
+                'style' => 'solid',
+                'color' => '#000000',
               ],
               'left' => [
-                'size' => '0.5px', 
-                'style' => 'solid', 
-                'color' => '#000000', 
+                'size' => '0.5px',
+                'style' => 'solid',
+                'color' => '#000000',
               ],
               'right' => [
-                'size' => '0.5px', 
-                'style' => 'solid', 
+                'size' => '0.5px',
+                'style' => 'solid',
                 'color' => '#000000',
               ],
               'bottom' => [
-                'size' => '0.5px', 
-                'style' => 'solid', 
+                'size' => '0.5px',
+                'style' => 'solid',
                 'color' => '#000000',
               ],
             ],
@@ -148,20 +149,20 @@ class ApplicationPostType extends FormsPostType {
     # Add columns to the admin list view
     add_filter("manage_{$this->post_type}_posts_columns", [$this, 'custom_columns']);
     add_action("manage_{$this->post_type}_posts_custom_column", [$this, 'custom_columns_content'], 10, 2);
-    
+
     # Make email column sortable
     add_filter("manage_edit-{$this->post_type}_sortable_columns", [$this, 'sortable_columns']);
   }
 
   /**
    * Sortable Columns
-   * 
+   *
    * Make email column sortable
-   * 
+   *
    * @param mixed $columns
-   * 
+   *
    * @since version 1.0.0
-   * 
+   *
    * @return array
    */
   public function sortable_columns($columns) {
@@ -171,13 +172,13 @@ class ApplicationPostType extends FormsPostType {
 
   /**
    * Custom Columns
-   * 
+   *
    * Add custom columns to the Job Application list view
-   * 
+   *
    * @param mixed $columns
-   * 
+   *
    * @since version 1.0.0
-   * 
+   *
    * @return array
    */
   public function custom_columns($columns) {
@@ -194,14 +195,14 @@ class ApplicationPostType extends FormsPostType {
 
   /**
    * Custom Columns Content
-   * 
+   *
    * Populate the custom columns with metadata
-   * 
+   *
    * @param mixed $column
    * @param mixed $post_id
-   * 
+   *
    * @since version 1.0.0
-   * 
+   *
    * @return void
    */
   public function custom_columns_content($column, $post_id) {
@@ -244,11 +245,20 @@ class ApplicationPostType extends FormsPostType {
       'job-app-block-js',
       "$baseUri/assets/js/blocks/job.application.js",
       [
-        'wp-blocks', 'wp-i18n', 'wp-primitives', 'wp-element', 'wp-editor', 
+        'wp-blocks', 'wp-i18n', 'wp-primitives', 'wp-element', 'wp-editor',
         'wp-components', 'wp-block-editor',
       ],
       filemtime(get_template_directory() . '/assets/js/blocks/job.application.js'),
       true
+    );
+
+    # Register the Editor Style
+    wp_register_style(
+      'job-app-block-editor-css',
+      "$baseUri/assets/css/blocks/job.application.css",
+      [],
+      false,
+      'all'
     );
 
     # Register the Styles (Common for both frontend and editor)
@@ -259,6 +269,10 @@ class ApplicationPostType extends FormsPostType {
       false,
       'all'
     );
+  }
+
+  public function register_editor_assets() {
+    wp_enqueue_style('job-app-block-editor-css');
   }
 
   public function block_render($attributes) {
@@ -274,16 +288,16 @@ class ApplicationPostType extends FormsPostType {
 
     // 2. Generate Dynamic Styles for Inputs
     $input_style = \sprintf(
-      "color: %s; 
-      background-color: %s; 
-      border-top: %s %s %s; 
+      "color: %s;
+      background-color: %s;
+      border-top: %s %s %s;
       border-left: %s %s %s;
-      border-right: %s %s %s; 
+      border-right: %s %s %s;
       border-bottom: %s %s %s;
-      padding-top: %s; 
-      padding-left: %s; 
-      padding-right: %s; 
-      padding-bottom: %s; 
+      padding-top: %s;
+      padding-left: %s;
+      padding-right: %s;
+      padding-bottom: %s;
       border-radius: %s;",
       esc_attr($fields['colors']['color'] ?? '#000000'),
       esc_attr($fields['colors']['backgroundColor'] ?? '#ffffff'),
@@ -314,11 +328,11 @@ class ApplicationPostType extends FormsPostType {
 
     // 3. Generate Dynamic Styles for Submit Button
     $button_style = \sprintf(
-      "color: %s; 
+      "color: %s;
       background-color: %s;
-      border-top: %s %s %s; 
+      border-top: %s %s %s;
       border-left: %s %s %s;
-      border-right: %s %s %s; 
+      border-right: %s %s %s;
       border-bottom: %s %s %s;
       border-radius: %s;
       cursor: pointer;",
@@ -381,15 +395,15 @@ class ApplicationPostType extends FormsPostType {
       }
     </style>
 
-    <form 
-      action="" 
-      method="POST" 
-      enctype="multipart/form-data" 
+    <form
+      action=""
+      method="POST"
+      enctype="multipart/form-data"
       class="job-app-custom-form application-form"
     >
-      <?php 
+      <?php
         wp_nonce_field('job_app_nonce_action', 'job_app_nonce_field');
-        
+
         // Helper to render a field row
         $render_field = function($name, $attr, $type = 'text') use ($fields) {
           $show_labels = ($fields['labels'] && $fields['labels'] === true) ? true : false;
@@ -403,16 +417,16 @@ class ApplicationPostType extends FormsPostType {
               <span class='label_text'>$label_text</span>
             </label>";
           }
-          
+
           if ($type === 'textarea') {
             $placeholder = esc_attr($attr['placeholder'] ?? '');
             echo "<textarea id='$name' name='$name'
               rows='4' placeholder='$placeholder' $required></textarea>";
           } else {
             $placeholder = esc_attr($attr['placeholder'] ?? '');
-            echo "<input id='$name' name='$name' 
-              type='$type' 
-              placeholder='$placeholder' 
+            echo "<input id='$name' name='$name'
+              type='$type'
+              placeholder='$placeholder'
               $required
             >";
           }
@@ -420,7 +434,7 @@ class ApplicationPostType extends FormsPostType {
       ?>
 
       <!--Name Fields-->
-      <?php 
+      <?php
         $fname = isset($fName['enabled']) && $fName['enabled'] === true ? true : false;
         $lname = isset($lName['enabled']) && $lName['enabled'] === true ? true : false;
       ?>
@@ -439,7 +453,7 @@ class ApplicationPostType extends FormsPostType {
       </div>
 
       <!--Phone && Email Fields-->
-      <?php 
+      <?php
         $_phone = isset($phone['enabled']) && $phone['enabled'] === true ? true : false;
       ?>
       <div class="<?php echo ($_phone === true) ? "block-row" : "block-column"; ?>">
@@ -480,12 +494,12 @@ class ApplicationPostType extends FormsPostType {
                 </label>";
               }
             ?>
-            <input 
+            <input
               id="<?php echo $name; ?>"
-              type="file" 
+              type="file"
               name="<?php echo $name; ?>"
               class="file-input"
-              accept="<?php echo esc_attr(str_replace('|', ',', $file['type'] ?? '.pdf,.doc,.docx')); ?>" 
+              accept="<?php echo esc_attr(str_replace('|', ',', $file['type'] ?? '.pdf,.doc,.docx')); ?>"
               <?php echo ($file['required'] ?? true) ? 'required' : ''; ?>
             >
           </div>
@@ -524,7 +538,7 @@ class ApplicationPostType extends FormsPostType {
       'post_type' => $this->post_type
     ]);
   }
-  
+
   public function on_ajax_submission() {
     // Verify Security
     if ( ! check_ajax_referer( 'job_app_nonce_action', 'security', false ) ) {
@@ -569,14 +583,14 @@ class ApplicationPostType extends FormsPostType {
     // 5. Email Logic (Keep your wp_mail logic here)
     $to = get_option('admin_email'); // Sends to the site admin email
     $subject = "New Job Application: $fname $lname";
-    
+
     // Construct the email body
     $email_body = "You have received a new job application.\n\n";
     $email_body .= "Name: $fname $lname\n";
     $email_body .= "Email: $email\n";
     $email_body .= "Phone: $phone\n";
     $email_body .= "Message:\n$message\n\n";
-    
+
     if ($resume_url) {
       $email_body .= "Resume Link: $resume_url\n";
     }
@@ -597,9 +611,9 @@ class ApplicationPostType extends FormsPostType {
 
   /**
    * On block submission
-   * 
+   *
    * Handles the submission of the job application form
-   * 
+   *
    * @return void
    */
   /*public function on_block_submission() {
@@ -641,14 +655,14 @@ class ApplicationPostType extends FormsPostType {
       // --- START EMAIL NOTIFICATION ---
       $to = get_option('admin_email'); // Sends to the site admin email
       $subject = "New Job Application: $fname $lname";
-      
+
       // Construct the email body
       $email_body = "You have received a new job application.\n\n";
       $email_body .= "Name: $fname $lname\n";
       $email_body .= "Email: $email\n";
       $email_body .= "Phone: $phone\n";
       $email_body .= "Message:\n$message\n\n";
-      
+
       if ($resume_url) {
         $email_body .= "Resume Link: $resume_url\n";
       }
@@ -667,7 +681,7 @@ class ApplicationPostType extends FormsPostType {
       wp_redirect(add_query_arg('submission', 'success', $_SERVER['REQUEST_URI']));
       exit;
     }
-    
+
   }*/
 }
 

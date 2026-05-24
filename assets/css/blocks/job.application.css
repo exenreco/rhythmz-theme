@@ -9,13 +9,14 @@
 }
 .application-form {
   gap: 1rem;
+  width: 100%;
   margin: auto;
-  padding: 5px;
   display: flex;
+  max-width: 100%;
+  min-width: 100%;
   align-items: center;
   flex-direction: column;
   justify-content: center;
-  width: calc(100% - 10px);
 }
 .application-form .block-row {
   gap: 1rem;

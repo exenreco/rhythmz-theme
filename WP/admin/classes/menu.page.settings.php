@@ -62,9 +62,7 @@ Class Settings extends MenuPage {
 
   public function settingsPageContent() {
     //require_once get_template_directory() . '/WP/admin/templates/settings.template.php';
-
       $settings = get_option('rhythmz_theme_settings' , (object) []);
-      var_dump($settings);
     ?>
     <div class="min-h-screen bg-[#020617] text-slate-200 font-sans p-4 md:p-8 selection:bg-cyan-500/30">
       <!-- Background Decorative Elements -->

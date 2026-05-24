@@ -2,6 +2,35 @@
 
 namespace Rhythmz\Theme\WooCommerce;
 
+
+## Block-based Cart Fixup Scripts
+function cartFixupScripts() {
+  global $THEME;
+
+  if( ! isset($THEME->uri) || empty($THEME->uri) ) return;
+
+  if( ! function_exists("wp_enqueue_script") ) return;
+
+  if( ! function_exists("wp_register_script") ) return;
+
+  wp_register_script(
+    'rhythmz-woo-fixup',
+    "$THEME->uri/assets/js/theme/woo.fixup.js",
+    array('wp-block-library'),
+    '1.0.0',
+    true
+  );
+
+  wp_enqueue_script('rhythmz-woo-fixup');
+  wp_localize_script(
+    'rhythmz-woo-fixup',
+    'THEME_PARAMS',
+    array(
+      'siteUrl' => home_url() ?? '/',
+    )
+  );
+}
+
 ## When saving a product, assign multiple tax‐class terms:
 function onSavingPostProduct($post_id) {
   if( ! function_exists('\wp_set_object_terms') ) return;
@@ -28,7 +57,7 @@ function autoCompleteTEC_Orders( $order_id ) {
 
   // Loop through order items, specifically targeting 'line_item' types
   foreach ( $order->get_items( 'line_item' ) as $item ) {
-      
+
     // Check if the item is an instance of WC_Order_Item_Product
     // This prevents the "Call to unknown method" error
     if ( ! $item instanceof \WC_Order_Item_Product ) {
@@ -63,4 +92,11 @@ add_action(
   __NAMESPACE__ . '\autoCompleteTEC_Orders',
   10,
   1
+);
+
+## Block-based Cart Fixup Script.
+add_action(
+  'wp_enqueue_scripts',
+  __NAMESPACE__ . '\cartFixupScripts',
+  100
 );

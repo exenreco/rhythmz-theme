@@ -12,20 +12,23 @@
   margin: auto;
   padding: 5px;
   display: flex;
+  position: relative;
   align-items: center;
   flex-direction: column;
   justify-content: center;
   width: calc(100% - 10px);
+  max-width: calc(100% - 10px);
+  min-width: calc(100% - 10px);
 }
 .message-form .block-row {
   gap: 1rem;
-  padding: 5px;
+  width: 100%;
+  margin: auto;
   display: flex;
   align-items: center;
   flex-direction: row;
   justify-content: left;
   align-content: center;
-  width:calc(100% - 10px);
 }
 .message-form .block-row.has-submit {
   justify-content: right;
@@ -38,7 +41,6 @@
   align-items: center;
   flex-direction: column;
   justify-content: center;
-  width:calc(100% - 10px);
 }
 .message-form .block-row .block-column {
   width: 50%;

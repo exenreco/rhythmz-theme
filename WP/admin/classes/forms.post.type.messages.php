@@ -7,7 +7,7 @@ $masterClassPath = get_template_directory() . '/WP/admin/classes/forms.post.type
 if(file_exists($masterClassPath)):
   # when file found
   require_once $masterClassPath;
-else: 
+else:
   # file not found
   return;
 endif;
@@ -40,20 +40,21 @@ class MessagesPostType extends FormsPostType {
         'menu_position'   => 3,
       ],
       'fields' => [
-        'email', 
-        'message', 
+        'email',
+        'message',
         'last_name',
         'first_name',
       ],
       'block' => [
         'script'          => [],
         'style'           => ['message-block-css'],
+        'editor_style'    => ['message-block-editor-css'],
         'editor_script'   => ['message-block-js'],
         'render_callback' => [$this, 'block_render'],
         'attributes'      => [
           'fields' => ['type' => 'object', 'default' => [
             'gap'             => "10px",
-            'labels'          => true, 
+            'labels'          => true,
             'colors' => [
               'color'           => "#000000",
               'backgroundColor' => "#ffffff",
@@ -62,23 +63,23 @@ class MessagesPostType extends FormsPostType {
             ],
             'border' => [
               'top' => [
-                'size' => '0.5px', 
-                'style' => 'solid', 
-                'color' => '#000000', 
+                'size' => '0.5px',
+                'style' => 'solid',
+                'color' => '#000000',
               ],
               'left' => [
-                'size' => '0.5px', 
-                'style' => 'solid', 
-                'color' => '#000000', 
+                'size' => '0.5px',
+                'style' => 'solid',
+                'color' => '#000000',
               ],
               'right' => [
-                'size' => '0.5px', 
-                'style' => 'solid', 
+                'size' => '0.5px',
+                'style' => 'solid',
                 'color' => '#000000',
               ],
               'bottom' => [
-                'size' => '0.5px', 
-                'style' => 'solid', 
+                'size' => '0.5px',
+                'style' => 'solid',
                 'color' => '#000000',
               ],
             ],
@@ -131,20 +132,20 @@ class MessagesPostType extends FormsPostType {
     # Add columns to the admin list view
     add_filter("manage_{$this->post_type}_posts_columns", [$this, 'custom_columns']);
     add_action("manage_{$this->post_type}_posts_custom_column", [$this, 'custom_columns_content'], 10, 2);
-    
+
     # Make email column sortable
     add_filter("manage_edit-{$this->post_type}_sortable_columns", [$this, 'sortable_columns']);
   }
 
   /**
    * Sortable Columns
-   * 
+   *
    * Make email column sortable
-   * 
+   *
    * @param mixed $columns
-   * 
+   *
    * @since version 1.0.0
-   * 
+   *
    * @return array
    */
   public function sortable_columns($columns) {
@@ -154,13 +155,13 @@ class MessagesPostType extends FormsPostType {
 
   /**
    * Custom Columns
-   * 
+   *
    * Add custom columns to the Job Application list view
-   * 
+   *
    * @param mixed $columns
-   * 
+   *
    * @since version 1.0.0
-   * 
+   *
    * @return array
    */
   public function custom_columns($columns) {
@@ -174,14 +175,14 @@ class MessagesPostType extends FormsPostType {
 
   /**
    * Custom Columns Content
-   * 
+   *
    * Populate the custom columns with metadata
-   * 
+   *
    * @param mixed $column
    * @param mixed $post_id
-   * 
+   *
    * @since version 1.0.0
-   * 
+   *
    * @return void
    */
   public function custom_columns_content($column, $post_id) {
@@ -203,6 +204,12 @@ class MessagesPostType extends FormsPostType {
     }
   }
 
+  public function register_editor_assets() {
+    $baseUri = get_template_directory_uri();
+    # Register the Editor Style
+    wp_enqueue_style('message-block-editor-css');
+  }
+
   public function register_block_scripts() {
     $baseUri = get_template_directory_uri();
 
@@ -213,6 +220,15 @@ class MessagesPostType extends FormsPostType {
       ['wp-blocks', 'wp-element', 'wp-editor', 'wp-components'],
       filemtime(get_template_directory() . '/assets/js/blocks/message.js'),
       true
+    );
+
+    # Register the Styles (Common for both frontend and editor)
+    wp_register_style(
+      'message-block-editor-css',
+      "$baseUri/assets/css/blocks/message.css",
+      [],
+      false,
+      'all'
     );
 
     # Register the Styles (Common for both frontend and editor)
@@ -236,16 +252,16 @@ class MessagesPostType extends FormsPostType {
 
     // 2. Generate Dynamic Styles for Inputs
     $input_style = \sprintf(
-      "color: %s; 
-      background-color: %s; 
-      border-top: %s %s %s; 
+      "color: %s;
+      background-color: %s;
+      border-top: %s %s %s;
       border-left: %s %s %s;
-      border-right: %s %s %s; 
+      border-right: %s %s %s;
       border-bottom: %s %s %s;
-      padding-top: %s; 
-      padding-left: %s; 
-      padding-right: %s; 
-      padding-bottom: %s; 
+      padding-top: %s;
+      padding-left: %s;
+      padding-right: %s;
+      padding-bottom: %s;
       border-radius: %s;",
       esc_attr($fields['colors']['color'] ?? '#000000'),
       esc_attr($fields['colors']['backgroundColor'] ?? '#ffffff'),
@@ -276,11 +292,11 @@ class MessagesPostType extends FormsPostType {
 
     // 3. Generate Dynamic Styles for Submit Button
     $button_style = \sprintf(
-      "color: %s; 
+      "color: %s;
       background-color: %s;
-      border-top: %s %s %s; 
+      border-top: %s %s %s;
       border-left: %s %s %s;
-      border-right: %s %s %s; 
+      border-right: %s %s %s;
       border-bottom: %s %s %s;
       border-radius: %s;
       cursor: pointer;",
@@ -334,15 +350,15 @@ class MessagesPostType extends FormsPostType {
       }
     </style>
 
-    <form 
-      action="" 
-      method="POST" 
-      enctype="multipart/form-data" 
+    <form
+      action=""
+      method="POST"
+      enctype="multipart/form-data"
       class="message-custom-form message-form"
     >
-      <?php 
+      <?php
         wp_nonce_field('message_nonce_action', 'message_nonce_field');
-        
+
         // Helper to render a field row
         $render_field = function($name, $attr, $type = 'text') use ($fields) {
           $show_labels = ($fields['labels'] && $fields['labels'] === true) ? true : false;
@@ -356,16 +372,16 @@ class MessagesPostType extends FormsPostType {
               <span class='label_text'>$label_text</span>
             </label>";
           }
-          
+
           if ($type === 'textarea') {
             $placeholder = esc_attr($attr['placeholder'] ?? '');
             echo "<textarea id='$name' name='$name'
               rows='4' placeholder='$placeholder' $required></textarea>";
           } else {
             $placeholder = esc_attr($attr['placeholder'] ?? '');
-            echo "<input id='$name' name='$name' 
-              type='$type' 
-              placeholder='$placeholder' 
+            echo "<input id='$name' name='$name'
+              type='$type'
+              placeholder='$placeholder'
               $required
             >";
           }
@@ -415,17 +431,17 @@ class MessagesPostType extends FormsPostType {
     );
 
     wp_localize_script('message-block-validation', 'messageAppConfig', [
-      'ajax_url' => admin_url('admin-ajax.php'),
       'nonce'    => wp_create_nonce('message_form_security'),
+      'ajax_url' => admin_url('admin-ajax.php'),
       'post_type' => $this->post_type
     ]);
   }
 
   /**
    * On block submission
-   * 
+   *
    * Handles the submission of the job application form
-   * 
+   *
    * @return void
    */
   public function on_ajax_submission() {
@@ -457,12 +473,12 @@ class MessagesPostType extends FormsPostType {
     update_post_meta($post_id, '_message', $message);
     update_post_meta($post_id, '_first_name', $fname);
     update_post_meta($post_id, '_last_name', $lname);
-    
+
 
     // 5. Email Logic (Keep your wp_mail logic here)
     $to = get_option('admin_email'); // Sends to the site admin email
     $subject = "New Message: $fname $lname";
-    
+
     // Construct the email body
     $email_body = "You have received a new message.\n\n";
     $email_body .= "Name: $fname $lname\n";
